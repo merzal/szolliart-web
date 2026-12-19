@@ -36,9 +36,16 @@
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
-    // A link closes the menu; the browser then scrolls to the anchor.
+    // A link closes the menu at once, without the collapse animation; the browser then scrolls to
+    // the anchor. Safari computes the anchor's position before a collapsing menu has shrunk the
+    // header, so with the animation it overshot by the menu's height.
     panel.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
+      if (!e.target.closest('a')) return;
+      panel.classList.add('is-instant');
+      setOpen(false);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { panel.classList.remove('is-instant'); });
+      });
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && panel.classList.contains('is-open')) {

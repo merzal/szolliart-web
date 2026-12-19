@@ -308,6 +308,8 @@ button { font: inherit; color: inherit; }
 .mobile-nav.is-open a:nth-child(3) { transition-delay: .08s; }
 .mobile-nav.is-open a:nth-child(4) { transition-delay: .12s; }
 .mobile-nav.is-open a:nth-child(5) { transition-delay: .16s; }
+/* Closed by a link: gone at once, so the anchor scroll measures the final layout (see app.js). */
+.mobile-nav.is-instant, .mobile-nav.is-instant a { transition: none; }
 
 /* Narrow layout: same switch point as the design (780px). */
 @media (max-width: 779.98px) {
@@ -567,9 +569,12 @@ button { font: inherit; color: inherit; }
 .work__status { margin: 8px 0 0; font-size: 11.5px; font-style: italic; color: var(--c-text-2); }
 
 /* About */
+/* The query container is the section, not the grid: Safari (iOS 18) resolves the grid's own
+   min(290px, 100%) tracks to 0px when the grid itself is a size container. The section has no
+   horizontal padding, so 100cqw is still the grid's width. */
+#rolam { container-type: inline-size; }
 .about {
   --about-gap: clamp(30px, 5vw, 64px);
-  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: var(--about-gap);
